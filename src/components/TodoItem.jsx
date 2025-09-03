@@ -1,16 +1,20 @@
-import { useState, useContext} from 'react'
+import { useState } from 'react'
 import styles from './TodoItem.module.css'
-import { TodoContext } from '../context/TodoContext'
+import { useDispatch } from 'react-redux'
+import { removeTodo, updateTodo } from '../store/actions'
 
-export const TodoItem = ({ todo = {} }) => {
+export const TodoItem = ({ todo }) => {
   const [isEditing, setIsEditing] = useState(false)
   const [editedText, setEditedText] = useState(todo.text || '')
-
-  const { handleEdit, handleDelete } = useContext(TodoContext)
+  const dispatch = useDispatch()
 
   const handleSave = () => {
-    handleEdit(todo.id, editedText)
+    dispatch(updateTodo(todo.id, editedText))
     setIsEditing(false)
+  }
+
+  const handleDelete = () => {
+    dispatch(removeTodo(todo.id))
   }
 
   return (

@@ -1,18 +1,24 @@
-import { useContext } from 'react'
+import { useDispatch } from 'react-redux'
 import styles from './AddTodoForm.module.css'
-import { TodoContext } from '../context/TodoContext'
+import { useState } from 'react'
+import { createTodo } from '../store/actions'
 
 export const AddTodoForm = () => {
-  const { newTodo, setNewTodo, handleAddTodo } = useContext(TodoContext)
+  const dispatch = useDispatch()
+  const [data, setData] = useState('')
+
+  const handleAddTodo = async () => {
+    dispatch(createTodo({ text: data }))
+  }
 
   return (
     <form onSubmit={handleAddTodo} className={styles.form}>
       <input
         className={styles.input}
         type="text"
-        name="new-todo"
-        value={newTodo}
-        onChange={e => setNewTodo(e.target.value)}
+        name="text"
+        value={data}
+        onChange={e => setData(e.target.value)}
         placeholder="Введите новое дело"
       />
       <button className={styles.button} type="submit">
